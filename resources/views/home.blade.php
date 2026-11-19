@@ -3,6 +3,16 @@
         Home feed
     </x-slot:title>
     <div class="max-w-2xl mx-auto">
+        <div class="">
+            <form action="/chirps" method="post">
+                @csrf
+                <textarea name="message" id="message" cols="30" rows="10">{{old('message')}}</textarea>
+                <input class="btn btn-primary" type="submit" value="save">
+            </form>
+            @error('message')
+                <span class="text-error text-sm">{{$message}}</span>
+            @enderror
+        </div>
         @forelse ($chirps as $chirp)
             <x-chirp :chirp="$chirp"/>
         @empty

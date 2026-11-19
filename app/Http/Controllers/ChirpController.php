@@ -25,7 +25,7 @@ class ChirpController extends Controller
      */
     public function create()
     {
-        //
+        //formulario de criação é na home
     }
 
     /**
@@ -33,7 +33,19 @@ class ChirpController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'message' => 'required|string|max:255',
+        ],
+        [
+            'message.required' => 'You need to send a shirp!',
+            'message.max' => 'You only can insert 255 characters!',
+        ]);
+
+        Chirp::create([
+            'message' => $validated['message'],
+        ]);
+
+        return redirect('/')->with('success', 'Chirp created');
     }
 
     /**
